@@ -2,11 +2,11 @@
 
 count=$1
 
-mkdir -p ~/.web-xfer-keys
+mkdir -p ~/.webxfer/keys
 
 for x in `seq 1 $count`; do
     random=`cat /dev/urandom | head -n8`
     hash=`echo "$user:$random" | md5sum | sed -ne "s/^\(.*\) -$/\1/pg"`
     echo $hash
-    touch ~/.web-xfer-keys/$hash
+    touch ~/.webxfer/keys/$hash
 done
