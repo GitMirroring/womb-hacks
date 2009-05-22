@@ -10,7 +10,7 @@
 # You will also have to create the configuration file
 # `/etc/grab-url-from-mail.conf' that contains (atleast) the
 # following:
-#n
+#
 #   @Config::validFrom = ('user00@foo.org', 'user01@foo.org');
 #   $Config::fromAddr = 'wget@foo.org';
 #   $Config::ownerAddr = 'owner-wget@foo.org';
