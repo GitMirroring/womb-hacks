@@ -22,10 +22,11 @@ EOF
     exit
 }
 
-# Save the HTTP GET request so we can use it later.
+# Save the HTTP request header so we can use it later.
 read request
 
-while /bin/true; do
+# Skip past the remainder of the header.
+while :; do
     read header
     [ "$header" == $'\r' ] && break;
 done
@@ -34,7 +35,7 @@ echo -e "HTTP/1.1 200 OK\r"
 echo -e "Content-Type: text\r"
 echo -e "\r"
 
-url=`echo "$request" | sed -ne "s/^GET \/\(.*\) .*$/\1/pg"`
+url=`echo "$request" | sed -ne "s/^\(POST\|GET\) \/\(.*\) .*$/\2/pg"`
 # URL format is `USER:ARGUMENT:PASSWORD', where
 # USER, ARGUMENT, PASSWORD := [a-zA-Z0-9]*
 urlregexp="^\([a-z0-9]*\):\([a-z0-9]*\):\([a-z0-9]*\)$"
