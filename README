@@ -1,0 +1,9 @@
+GNU Womb : Hacks
+
+
+The sub-project of the GNU Womb package contanins a few random hacks
+that have been found on the GNU machines.
+
+
+  grab-url-from-mail - Fetch web pages using email
+  webxfer - Execute commands on a remote host using HTTP
