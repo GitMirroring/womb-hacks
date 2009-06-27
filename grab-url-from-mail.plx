@@ -164,6 +164,14 @@ my $ua = LWP::UserAgent->new(agent => "Mozilla/5.0 (compatible)",
                              timeout   => 30, 
 			     max_redirect => 15, cookie_jar => {},
 			     protocols_allowed => ['http', 'https', 'gopher', 'ftp']);
+
+# Some web-sites (e.g. http://www.keionline.org/blogs/) run a server
+# side program called `Bad Behaviour' (BB), which is supposed to stop
+# spam-, and harversting-bots.  By pusshing headers that seem to be
+# something that a normal web browser would pass, we (hopefully) get
+# around BB's checks. -- ams, 2009-06-27
+$ua->default_headers->push_header('Accept' => '*/*');
+
 my $response = $ua->get($url);
 my $urlData = $response->content();
 
