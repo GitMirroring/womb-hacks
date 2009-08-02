@@ -5,7 +5,7 @@ To setup webxfer one needs to add the following line to
 
   webxferd stream tcp nowait root /PLACE/OF/in.webxferd in.webxferd
 
-/etc/services should contaic something like (assuming one wishes to
+/etc/services should contain something like (assuming one wishes to
 use port 9876 for all communication):
 
   webxferd		9876/tcp
