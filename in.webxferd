@@ -65,4 +65,4 @@ rm $passwddir/$password
 # The action script gets two arguments, first one is the users
 # password directory, the second is the argument supplied by the user
 # (this can be empty).
-su -c "$userdir/.webxfer/action $argument" $user
+exec su -c "$userdir/.webxfer/action $argument" $user
