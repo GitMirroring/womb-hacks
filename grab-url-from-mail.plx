@@ -174,6 +174,7 @@ $ua->default_headers->push_header('Accept' => '*/*');
 
 my $response = $ua->get($url);
 my $urlData = $response->content();
+my $urlBase = $response->base();
 
 
 # Send contents back to the requesting party.
@@ -202,6 +203,15 @@ if ($mime =~ /text/) {
 } else {
   $decodeline = "cat << \'!EOF!-$file\' | uudecode -o \'$file\'";
   $urlData = uuencode($urlData);
+}
+
+# Check if the user supplied address is the same as the one we fetched
+# from, if not mention that we got redirected to the user.  Some
+# websites, specially URL shortening ones (e.g. http://bit.ly/) do
+# this kind of redirection.  -- ams, 2010-01-17
+my $urlSubject;
+if ($url ne $urlBase) {
+    $url = "$urlBase (redirected from $url)"
 }
 
 print SENDMAIL <<HEADER;
