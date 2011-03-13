@@ -209,9 +209,16 @@ if ($mime =~ /text/) {
 # from, if not mention that we got redirected to the user.  Some
 # websites, specially URL shortening ones (e.g. http://bit.ly/) do
 # this kind of redirection.  -- ams, 2010-01-17
-my $urlSubject;
+#
+# Notes for posterity:
+#   $response->base -- returns only base part of URI.
+#   $response->filename -- returns only file name part of URI.
+#
+#   -- ams, 2011-03-13
+my $urlBase = $response->request->uri;
+my $urlMsg = "";
 if ($url ne $urlBase) {
-    $url = "$urlBase (redirected from $url)"
+    $urlMsg = "The URL\n  $url\nwas redirected to\n  $urlBase\n";
 }
 
 print SENDMAIL <<HEADER;
@@ -219,6 +226,8 @@ To: $returnAddress
 From: $Config::fromAddr
 Reply-To: $returnAddress
 Subject: wget: 1 files retrieved with wget $url
+
+$urlMsg
 
 Please report bugs to <$Config::ownerAddr>.
 
