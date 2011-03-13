@@ -26,13 +26,13 @@
 
 use strict;
 use warnings;
-no warnings 'once'; 
+no warnings 'once';
 
 use LWP::UserAgent;
 use File::MMagic;
 use Convert::UU 'uuencode';
 
-do "/etc/grab-url-from-mail.conf" or die $@;  
+do "/etc/grab-url-from-mail.conf" or die $@;
 
 ###############################################################################
 %ENV = ();
@@ -103,7 +103,7 @@ Cc: $returnAddress
 From: $Config::fromAddr
 Subject: Processing error in $Config::fromAddr
 
-The user, $returnAddress, has requested an URL from the wget daemon. 
+The user, $returnAddress, has requested an URL from the wget daemon.
 The URL could not be processed.  If this message is in error, please ask
 <$Config::ownerAddr> to repair the script.  The Error message was:
   $error
@@ -161,7 +161,7 @@ InvalidURL(@fullMessage, " NO WGET LINE FOUND IN SUBJECT", $returnAddress, 2)
 
 my $ua = LWP::UserAgent->new(agent => "Mozilla/5.0 (compatible)",
                              env_proxy => 0, keep_alive => 1,
-                             timeout   => 30, 
+                             timeout   => 30,
 			     max_redirect => 15, cookie_jar => {},
 			     protocols_allowed => ['http', 'https', 'gopher', 'ftp']);
 
