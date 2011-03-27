@@ -30,9 +30,11 @@ no warnings 'once';
 
 use LWP::UserAgent;
 use File::MMagic;
+use File::Basename;
 use Convert::UU 'uuencode';
 
-do "/etc/grab-url-from-mail.conf" or die $@;
+my $config_file = dirname($0) . "/grab-url-from-mail.conf";
+do $config_file or die $@;
 
 ###############################################################################
 %ENV = ();
