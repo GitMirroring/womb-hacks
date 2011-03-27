@@ -60,7 +60,7 @@ sub InvalidUser (\@$) {
   my $str = <<INVALID_USER;
 To: $Config::ownerAddr
 From: $Config::fromAddr
-Subject: Invalid user accessing $Config::fromAddr
+Subject: wget: $Config::fromAddr: invalid user access
 
 An invalid user attempted to access $Config::fromAddr.  Below is the full
 message that the wget daemon script received.
@@ -79,7 +79,7 @@ sub InvalidURL(\@$$$) {
 To: $Config::ownerAddr
 Cc: $returnAddress
 From: $Config::fromAddr
-Subject: Invalid URL sent to $Config::fromAddr
+Subject: wget: $Config::fromAddr: invalid URL sent
 
 The user, $returnAddress, has sent an invalid URL to the wget daemon.  The
 URL will not be processed.  If this message is in error, please ask
@@ -101,7 +101,7 @@ sub MiscError(\@$$$) {
 To: $Config::ownerAddr
 Cc: $returnAddress
 From: $Config::fromAddr
-Subject: Processing error in $Config::fromAddr
+Subject: wget $Config::fromAddr: unknown error
 
 The user, $returnAddress, has requested an URL from the wget daemon.
 The URL could not be processed.  If this message is in error, please ask
@@ -225,7 +225,7 @@ print SENDMAIL <<HEADER;
 To: $returnAddress
 From: $Config::fromAddr
 Reply-To: $returnAddress
-Subject: wget: 1 files retrieved with wget $url
+Subject: wget: retrieved $url
 
 $urlMsg
 
