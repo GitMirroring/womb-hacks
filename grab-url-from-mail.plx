@@ -176,7 +176,6 @@ $ua->default_headers->push_header('Accept' => '*/*');
 
 my $response = $ua->get($url);
 my $urlData = $response->content();
-my $urlBase = $response->base();
 
 
 # Send contents back to the requesting party.
